@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아이디얼테크 에이전시 파트너 제안</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: single reading column (max 1080px) of numbered chapters; screenshots break out wide, tables scroll inside their own box. */
+:root{
+  color-scheme:light;
+  --bg:#ffffff; --surface:#ffffff; --sunk:#f2f4fa;
+  --ink:#15245a; --ink-2:#2c3d78; --ink-3:#5b6894; --line:#d9deec;
+  --accent:#5b3fd0; --accent-2:#c23fa8; --accent-soft:#eeebfb;
+  --ok:#1f7a4d; --ok-soft:#e3f3ea; --wait:#9a5b00; --wait-soft:#fbf0dc;
+  --f-display:"IBM Plex Sans KR","Noto Sans KR",system-ui,sans-serif;
+  --f-body:"Noto Sans KR",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1080px;margin:0 auto;padding-block:48px 72px;display:flex;flex-direction:column;gap:88px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;letter-spacing:-0.01em}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.25;font-weight:700}
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.3;font-weight:700}
+h3{font-size:19px;line-height:1.4;font-weight:600}
+p{margin:0}
+.eyebrow{font-family:var(--f-mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.lead{font-size:18px;color:var(--ink-2);max-width:62ch}
+.note{font-size:13px;color:var(--ink-3);line-height:1.6}
+section{display:flex;flex-direction:column;gap:28px}
+.sec-head{display:flex;flex-direction:column;gap:10px}
+strong{font-weight:700;color:var(--ink)}
+
+/* hero */
+.hero{display:flex;flex-direction:column;gap:22px;padding-bottom:40px;border-bottom:2px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:17px}
+.mark{width:30px;height:20px}
+.logo{display:block;height:34px;width:auto}
+.cmp td:first-child{white-space:nowrap;color:var(--ink-3)}
+.cmp th.us,.cmp td.us{background:var(--accent-soft);color:var(--ink)}
+.cmp td.us{font-weight:500}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent-2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.meta{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:14px;color:var(--ink-3)}
+.meta b{color:var(--ink-2);font-weight:500}
+
+/* role split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.role{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.role.us{border-color:var(--accent)}
+.role ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2)}
+.tag{font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;color:var(--ink-3)}
+.gains{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.gain{display:flex;flex-direction:column;gap:6px;min-width:0;border-top:1px solid var(--line);padding-top:16px}
+.gain p{color:var(--ink-2);font-size:15px}
+
+/* screenshots */
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+figure{margin:0;display:flex;flex-direction:column;gap:10px;min-width:0}
+figure img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:var(--sunk)}
+figcaption{font-size:14px;color:var(--ink-2)}
+figcaption b{font-family:var(--f-display);font-weight:600;color:var(--ink)}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 24px}
+.feat div{min-width:0}
+.feat b{display:block;font-family:var(--f-display);font-weight:600}
+.feat span{font-size:14px;color:var(--ink-2)}
+.callout{background:var(--accent-soft);border-radius:10px;padding:18px 22px;display:flex;flex-direction:column;gap:4px}
+.callout b{font-family:var(--f-display)}
+.callout span{color:var(--ink-2);font-size:15px}
+
+/* product ladder */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.step{padding:22px 20px;display:flex;flex-direction:column;gap:10px;border-right:1px solid var(--line);min-width:0}
+.step:last-child{border-right:0}
+.lv{font-family:var(--f-mono);font-size:13px;color:var(--accent);letter-spacing:.08em}
+.step p{font-size:14px;color:var(--ink-2)}
+.step .fit{font-size:13px;color:var(--ink-3);margin-top:auto}
+.pill{display:inline-block;font-size:12px;font-weight:500;padding:2px 10px;border-radius:999px;width:max-content}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.build{background:var(--accent-soft);color:var(--accent)}
+.pill.wait{background:var(--wait-soft);color:var(--wait)}
+.extra{display:grid;grid-template-columns:1.6fr 1fr;gap:20px;align-items:start}
+.extra .txt{display:flex;flex-direction:column;gap:10px;min-width:0}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;counter-reset:f}
+.fstep{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:6px;position:relative;min-width:0}
+.fstep .k{font-family:var(--f-mono);font-size:12px;color:var(--accent);letter-spacing:.1em}
+.fstep p{font-size:14px;color:var(--ink-2)}
+.fstep:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translate(50%,-50%);color:var(--ink-3);font-size:16px}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contrast div{padding:14px 18px;border-radius:8px;font-size:15px;min-width:0}
+.contrast .bad{background:var(--sunk);color:var(--ink-2)}
+.contrast .good{background:var(--accent-soft);color:var(--ink)}
+
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line)}
+th{font-family:var(--f-display);font-weight:600;font-size:13px;color:var(--ink-3);background:var(--sunk)}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:700;font-family:var(--f-display);white-space:nowrap}
+td .pick{color:var(--accent);font-weight:500}
+.q td:first-child{font-family:var(--f-mono);color:var(--accent);width:48px}
+
+/* options */
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.opt{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.opt.rec{border:2px solid var(--accent)}
+.opt dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.opt dt{color:var(--ink-3)}
+.opt dd{margin:0;color:var(--ink-2)}
+
+/* process */
+ol.proc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:0;counter-reset:p}
+ol.proc li{counter-increment:p;padding:0 16px 0 0;display:flex;flex-direction:column;gap:6px;min-width:0}
+ol.proc li::before{content:counter(p,decimal-leading-zero);font-family:var(--f-mono);font-size:13px;color:var(--accent);border-top:2px solid var(--accent);padding-top:10px}
+ol.proc b{font-family:var(--f-display);font-weight:600}
+ol.proc span{font-size:14px;color:var(--ink-2)}
+
+/* proof */
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.stat{display:flex;flex-direction:column;gap:4px;min-width:0}
+.stat .n{font-family:var(--f-display);font-weight:700;font-size:26px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stat span{font-size:14px;color:var(--ink-2)}
+.pf{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pf figure img{aspect-ratio:16/9;object-fit:cover}
+.pf figcaption{font-size:13px}
+
+/* decide */
+.decide{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 28px;margin:0;padding:0;list-style:none}
+.decide li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);min-width:0}
+.box{flex:none;width:16px;height:16px;border:1.5px solid var(--ink-3);border-radius:3px;margin-top:5px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding-top:28px;border-top:2px solid var(--ink);font-size:14px;color:var(--ink-2)}
+.foot b{font-family:var(--f-display);color:var(--ink)}
+
+@media (max-width:860px){
+  .ladder{grid-template-columns:1fr 1fr}
+  .step:nth-child(2){border-right:0}
+  .step:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .flow{grid-template-columns:1fr 1fr}
+  .fstep::after{display:none}
+  ol.proc{grid-template-columns:1fr 1fr 1fr;gap:20px 0}
+  .opts,.gains,.feat,.proof{grid-template-columns:1fr 1fr}
+  .extra{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  .wrap{gap:64px;padding-block:28px 56px}
+  .split,.shots,.ladder,.flow,.opts,.gains,.feat,.proof,.contrast,.decide{grid-template-columns:1fr}
+  .step{border-right:0;border-bottom:1px solid var(--line)}
+  .step:last-child{border-bottom:0}
+  ol.proc{grid-template-columns:1fr 1fr}
+  .pf{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:no-preference){figure img{transition:transform .2s}}
+/* deal block */
+.deal{margin-top:-40px}
+.deal-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.deal-col{border-radius:10px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0;background:var(--surface);border:1px solid var(--line)}
+.deal-col.give{border:2px solid var(--accent)}
+.deal-col ol{margin:0;padding:0;list-style:none;counter-reset:d;display:flex;flex-direction:column;gap:14px}
+.deal-col li{counter-increment:d;display:grid;grid-template-columns:28px 1fr;column-gap:8px;min-width:0}
+.deal-col li::before{content:counter(d);grid-row:span 2;font-family:var(--f-mono);font-size:15px;color:var(--accent);padding-top:2px}
+.deal-col li b{font-family:var(--f-display);font-weight:600;font-size:18px}
+.deal-col li span{font-size:14px;color:var(--ink-2)}
+.price{display:flex;align-items:baseline;gap:8px;padding:12px 0;border-block:1px solid var(--line)}
+.price b{font-family:var(--f-display);font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent)}
+.price span{font-size:14px;color:var(--ink-3)}
+.deal-col dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.deal-col dt{color:var(--ink-3)}
+.deal-col dd{margin:0;color:var(--ink-2)}
+.deal-next{background:var(--accent-soft);border-radius:10px;padding:18px 22px;display:flex;flex-direction:column;gap:8px}
+.deal-steps{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:15px;color:var(--ink-2)}
+.deal-steps b{font-family:var(--f-display);color:var(--ink);margin-right:4px}
+.deal-steps .arr{color:var(--ink-3)}
+@media (max-width:560px){.deal-grid{grid-template-columns:1fr}.deal{margin-top:-24px}}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="brand">
+    <img class="logo" src="assets/logo-ideal-ai.png" alt="Ideal AI" width="166" height="34">
+  </div>
+  <p class="eyebrow">Agency Partnership Proposal</p>
+  <h1>고객사 홈페이지 + <em>AI 상담 · 업무 자동화</em></h1>
+  <p class="lead">AI 인력 채용 없이 AI 상품 판매<br>에이전시 = 영업 · 고객 관계 / 아이디얼테크 = AI 구축 · 운영<br>계약 방식 2안 · 파트너 MOU 제안</p>
+  <div class="meta"><span><b>제안</b> 아이디얼테크 (Ideal AI · Ideal Web)</span><span><b>대상</b> 웹 에이전시 파트너</span><span><b>일자</b> 2026.12</span></div>
+</header>
+
+<section class="deal">
+  <div class="sec-head">
+    <p class="eyebrow">Today's Proposal</p>
+    <h2>오늘 제안 · 파트너 MOU</h2>
+    <p class="lead">계약 방식 2안 중 건별 선택</p>
+  </div>
+  <div class="deal-grid">
+    <div class="deal-col give">
+      <span class="tag">A안 · 외주계약형</span>
+      <h3>에이전시 판매 → 아이디얼테크 외주</h3>
+      <dl>
+        <dt>고객 계약</dt><dd>에이전시 ↔ 고객사</dd>
+        <dt>외주 계약</dt><dd>에이전시 ↔ 아이디얼테크</dd>
+        <dt>계약 형태</dt><dd>기본 파트너 계약 + 건별 발주서</dd>
+        <dt>에이전시 수익</dt><dd>고객 판매가 − 외주비</dd>
+        <dt>맞는 경우</dt><dd>에이전시 기존 고객 · 웹 구축과 묶음 판매</dd>
+      </dl>
+    </div>
+    <div class="deal-col">
+      <span class="tag">B안 · 소개형 (아웃바운드)</span>
+      <h3>에이전시 소개 → 아이디얼테크 직접 계약</h3>
+      <dl>
+        <dt>고객 계약</dt><dd>아이디얼테크 ↔ 고객사</dd>
+        <dt>에이전시 역할</dt><dd>영업 제안 · 소개</dd>
+        <dt>소개 수수료</dt><dd>계약금액 10%</dd>
+        <dt>지급 조건</dt><dd>소개 후 12개월 내 계약 · 고객 입금 후 지급</dd>
+        <dt>맞는 경우</dt><dd>신규 기업 영업 · 에이전시 계약 부담 없이</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="deal-next">
+    <span class="tag">MOU 포함 항목</span>
+    <div class="deal-steps"><span>계약 방식 A/B</span><span class="arr">·</span><span>MM 단가</span><span class="arr">·</span><span>소개 수수료 10% · 12개월 인정 · 입금 후 지급</span><span class="arr">·</span><span>고객 귀속 · 직거래 금지</span><span class="arr">·</span><span>비밀유지</span><span class="arr">·</span><span>기간</span></div>
+  </div>
+  <div class="deal-next">
+    <span class="tag">다음 단계</span>
+    <div class="deal-steps"><span><b>1</b> MOU 체결</span><span class="arr">→</span><span><b>2</b> 고객사 리스트 공유</span><span class="arr">→</span><span><b>3</b> 추천 상품 분류 · 데모 링크</span><span class="arr">→</span><span><b>4</b> 첫 계약</span></div>
+  </div>
+  <p class="note">아래 내용 = 근거 자료 · 상품 · 화면 · 업종별 추천</p>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">01 · Partnership</p>
+    <h2>역할 분담</h2>
+    <p class="lead">AI 인력 채용 없이 AI 상품 판매</p>
+  </div>
+  <div class="split">
+    <div class="role">
+      <span class="tag">웹 에이전시</span>
+      <h3>고객 접점 · 웹 구축</h3>
+      <ul>
+        <li>영업 · 계약 · 고객 커뮤니케이션</li>
+        <li>홈페이지 디자인 · 퍼블리싱 · 챗봇 삽입</li>
+        <li>고객사 1차 응대</li>
+        <li>수익: 구축비 + 월 구독 마진</li>
+      </ul>
+    </div>
+    <div class="role us">
+      <span class="tag">아이디얼테크</span>
+      <h3>AI 엔진 구축 · 운영</h3>
+      <ul>
+        <li>고객사 문서·데이터 학습 · 연동 개발</li>
+        <li>답변 품질 관리 · 장애 대응 · 업데이트</li>
+        <li>고객사 기술 미팅 동행</li>
+        <li>멀티테넌트 상담 플랫폼 제공</li>
+      </ul>
+    </div>
+  </div>
+  <div class="gains">
+    <div class="gain"><h3>리뉴얼 차별화</h3><p>"AI 상담 포함" 견적 → 경쟁사 대비 우위</p></div>
+    <div class="gain"><h3>반복 매출</h3><p>일회성 구축 → 월 구독</p></div>
+    <div class="gain"><h3>기존 고객 재접점</h3><p>유지보수 고객 대상 신규 상품</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">02 · Ready Now</p>
+    <h2>즉시 도입 · AI 상담 플랫폼</h2>
+    <p class="lead">AI 챗봇 · 상담원 연결 · 견적 접수 통합<br>에이전시: 고객사 여러 곳 한 계정 운영 · 고객사: 전용 상담함</p>
+  </div>
+  <div class="shots">
+    <figure>
+      <img src="assets/chatbot-agency-home.jpg" alt="에이전시 업무 홈 화면: 고객사별 대기 상담, 새 문의, 운영 챗봇 수" width="1400" height="886" loading="lazy">
+      <figcaption><b>에이전시 업무 홈</b> · 고객사별 대기 상담 · 챗봇 현황</figcaption>
+    </figure>
+    <figure>
+      <img src="assets/chatbot-inbox.jpg" alt="고객사 상담함 화면: 이전 대화 AI 요약과 상담원 답변 입력창" width="1400" height="882" loading="lazy">
+      <figcaption><b>고객사 상담함</b> · 대화 맥락 · AI 요약 · 직접 응대</figcaption>
+    </figure>
+  </div>
+  <div class="feat">
+    <div><b>AI 상담 · Q&amp;A</b><span>문서·홈페이지 근거 · 24시간</span></div>
+    <div><b>먼저 말 걸기</b><span>보고 있는 내용 기반 질문</span></div>
+    <div><b>상담원 연결</b><span>같은 대화창 · 상담함 · Telegram</span></div>
+    <div><b>고객사 상담함</b><span>직원별 계정 · 문의 처리</span></div>
+    <div><b>견적·상담 신청</b><span>접수번호 · 처리 상태</span></div>
+    <div><b>데모 링크</b><span>설치 전 고객사 홈페이지에서 체험</span></div>
+  </div>
+  <div class="callout">
+    <b>영업 포인트 · 데모 링크</b>
+    <span>계약 전 · 고객사 실제 홈페이지 위 챗봇 시연 · 고객사 자료 기반 답변 직접 확인</span>
+  </div>
+  <p class="note">데모 데이터 화면 · 기능 기준 2026.10 · 대표 자체 개발·권리 보유</p>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">03 · Product Menu</p>
+    <h2>4단계 상품</h2>
+    <p class="lead">Lv1 시작 → 효과 확인 → 단계 확장</p>
+  </div>
+  <div class="ladder">
+    <div class="step"><span class="lv">LV 1</span><h3>홈페이지 AI 상담 챗봇</h3><p>문서 근거 24시간 답변 · 상담원 연결 · 견적·상담 접수</p><span class="pill ok">즉시 가능</span><p class="fit">문의 들어오는 모든 홈페이지</p></div>
+    <div class="step"><span class="lv">LV 2</span><h3>기술문의 · 견적 자동화</h3><p>사양서 근거 검색 · 규격·단가 계산 · 담당자 승인 후 회신</p><span class="pill build">고객사별 구축</span><p class="fit">제조 · B2B · 규격/단가표 보유</p></div>
+    <div class="step"><span class="lv">LV 3</span><h3>사내 지식 검색</h3><p>규정 · 매뉴얼 · 제안서 검색 · 근거 포함 답변</p><span class="pill build">고객사별 구축</span><p class="fit">문서 많은 회사 · 전문 사무소</p></div>
+    <div class="step"><span class="lv">LV 4</span><h3>업무 에이전트</h3><p>DB 조회 · 상황 요약 · 승인 후 실행</p><span class="pill wait">개발 예정</span><p class="fit">Lv1~3 사용 고객사</p></div>
+  </div>
+  <p class="note">답변 = 고객사 문서 근거 · 숫자(단가·재고) = DB 계산 · 실행 = 담당자 승인 필수</p>
+
+  <div class="extra">
+    <figure>
+      <img src="assets/detailpage-builder.jpg" alt="AI 상세페이지 제작 시스템 화면: 상품 사진 업로드, 템플릿 선택, 상세페이지 미리보기" width="1400" height="872" loading="lazy">
+      <figcaption><b>AI 상세페이지 제작 시스템</b> · 고객 의뢰 개발 완료</figcaption>
+    </figure>
+    <div class="txt">
+      <span class="pill ok">쇼핑몰 고객사 별도 상품</span>
+      <h3>상품 사진 1장 → 상세페이지</h3>
+      <p style="color:var(--ink-2)">이미지 생성 · 편집 · 내보내기 한 화면<br>쇼핑몰 운영 고객사 대상</p>
+      <figure>
+        <img src="assets/detailpage-edit.jpg" alt="상품 이미지 영역 수정과 전후 비교 화면" width="900" height="561" loading="lazy">
+        <figcaption>영역 재생성 · 전후 비교</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">04 · Lv2 in Practice</p>
+    <h2>제조 고객사 · 사양 문의 → 견적서</h2>
+    <p class="lead">문장 = 사양서 근거 · 숫자 = 계산<br>제조 고객사 비중 높은 에이전시 → 핵심 차별화 상품</p>
+  </div>
+  <div class="flow">
+    <div class="fstep"><span class="k">INQUIRY</span><h3>사양 문의</h3><p>"SUS316L 3/4인치 볼밸브 300개 · 규격·납기·단가"</p></div>
+    <div class="fstep"><span class="k">RAG</span><h3>사양서 근거 검색</h3><p>카탈로그 · 모델 · 재질 · 적용 조건 (특허 출원 기술)</p></div>
+    <div class="fstep"><span class="k">TAG</span><h3>규격 · 단가 계산</h3><p>규격표 · 단가표 · 재고 조회 · 수량·할인 반영</p></div>
+    <div class="fstep"><span class="k">QUOTE</span><h3>견적 초안 회신</h3><p>근거 페이지 첨부 · 담당자 확인 후 전송</p></div>
+  </div>
+  <div class="contrast">
+    <div class="bad"><b>일반 챗봇</b> · 수치도 문장 생성 → 단가·수량 오류 위험</div>
+    <div class="good"><b>Ideal AI</b> · 사양서 근거 인용 · 숫자는 DB 계산</div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">05 · By Industry</p>
+    <h2>업종별 추천</h2>
+    <p class="lead">업종 → 시작 상품</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>업종</th><th>추천 상품</th><th>활용</th><th>유의</th></tr></thead>
+    <tbody>
+      <tr><td>제조 · B2B</td><td class="pick">Lv2 · Lv1</td><td>규격·재질·납기 문의 · 견적 초안 · 해외 바이어 다국어 · A/S 매뉴얼</td><td>단가표·규격표 정리 여부</td></tr>
+      <tr><td>쇼핑몰 · 커머스</td><td class="pick">Lv1 · AI 상세페이지</td><td>배송·교환·사이즈 CS · 상품 문의 · 상세페이지 제작</td><td>주문 조회 연동 범위</td></tr>
+      <tr><td>공공 · 행사 · 관광</td><td class="pick">Lv1 다국어</td><td>일정·교통·관람 안내 · 외국어 문의</td><td>행사 기간 단기 상품 가능</td></tr>
+      <tr><td>병원 · 뷰티 · 교육</td><td class="pick">Lv1</td><td>예약 · 시술·수강 안내 · 사전 접수</td><td>진단·처방 답변 금지</td></tr>
+      <tr><td>건축 · 인테리어 · 전문서비스</td><td class="pick">Lv1 사전 접수형</td><td>평수·예산·일정 사전 수집</td><td>견적 확정은 담당자</td></tr>
+      <tr><td>법무 · 세무 · 노무 · 중견 사내</td><td class="pick">Lv3</td><td>규정 · 판례 · 내부 자료 검색</td><td>문서 보안 · 접근 권한</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">06 · Quick Check</p>
+    <h2>고객사 진단 · 5문항</h2>
+    <p class="lead">기존 고객 정보로 작성 가능 · "예" 복수 → 낮은 단계부터</p>
+  </div>
+  <div class="tbl q"><table>
+    <thead><tr><th>#</th><th>질문</th><th>"예" → 상품</th></tr></thead>
+    <tbody>
+      <tr><td>Q1</td><td>홈페이지 반복 문의</td><td class="pick">Lv1 AI 상담 챗봇</td></tr>
+      <tr><td>Q2</td><td>규격표·단가표 수작업 견적</td><td class="pick">Lv2 견적 자동화</td></tr>
+      <tr><td>Q3</td><td>사내 문서·규정 검색 시간 낭비</td><td class="pick">Lv3 사내 지식 검색</td></tr>
+      <tr><td>Q4</td><td>엑셀·사내 시스템 반복 입력</td><td class="pick">Lv4 업무 에이전트 (후보)</td></tr>
+      <tr><td>Q5</td><td>상품 사진·상세페이지 잦은 제작</td><td class="pick">AI 상세페이지</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">07 · Working Model</p>
+    <h2>계약 방식 비교 · A안 / B안</h2>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>구분</th><th>A안 · 외주계약형</th><th>B안 · 소개형 (아웃바운드)</th></tr></thead>
+    <tbody>
+      <tr><td>고객 계약 주체</td><td>에이전시</td><td>아이디얼테크</td></tr>
+      <tr><td>MM 단가</td><td class="pick">600만 원 (외주 단가)</td><td class="pick">750만 원 (고객 계약 단가)</td></tr>
+      <tr><td>에이전시 수익</td><td>고객 판매가 − 외주비</td><td>계약금액 10%</td></tr>
+      <tr><td>계약 형태</td><td>기본 파트너 계약 + 건별 발주서</td><td>리퍼럴(소개) 파트너 계약</td></tr>
+      <tr><td>수수료 조건</td><td>해당 없음</td><td>소개 후 12개월 내 계약 · 고객 입금 후 지급 · 추가·유지보수 계약 포함 여부 협의</td></tr>
+      <tr><td>에이전시 역할</td><td>영업 · 계약 · 1차 응대</td><td>영업 제안 · 소개</td></tr>
+      <tr><td>아이디얼테크 역할</td><td>AI 구축 · 운영 (외주)</td><td>계약 · AI 구축 · 운영</td></tr>
+      <tr><td>맞는 경우</td><td>기존 고객 · 웹 구축 묶음 판매</td><td>신규 기업 영업 · 계약 부담 최소</td></tr>
+    </tbody>
+  </table></div>
+  <div class="callout">
+    <b>예시 · 1인 2주 프로젝트 (0.5MM)</b>
+    <span>A안 외주비 300만 원 · B안 고객 계약 375만 원 → 소개 수수료 37.5만 원 (계약금액 10% 기준)</span>
+  </div>
+  <p class="note">MM = Man-Month (1인 1개월 투입) · 투입 MM은 고객사 요구 범위 기준 산정 · 참고: KOSA 2025년 적용 SW기술자 일평균임금 396,307원 (임금 기준, 제경비·기술료 별도)</p>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">08 · Next Steps</p>
+    <h2>진행 절차</h2>
+  </div>
+  <ol class="proc">
+    <li><b>고객사 리스트 공유</b><span>업종 · 홈페이지 · 유지보수 여부</span></li>
+    <li><b>무료 분류</b><span>진단표 기준 고객사별 추천</span></li>
+    <li><b>데모 링크</b><span>우선 2~3곳 실제 홈페이지 시연</span></li>
+    <li><b>파일럿</b><span>1~2곳 운영 · 공동 사례화</span></li>
+    <li><b>구축 · 월 구독</b><span>정식 계약 · 운영·개선 아이디얼테크</span></li>
+  </ol>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">09 · Why Ideal Tech</p>
+    <h2>검증된 검색 기술 · 운영 중인 플랫폼</h2>
+  </div>
+  <div class="proof">
+    <div class="stat"><span class="n">특허 출원</span><span>RAG 의도 조건부 보정층 (10-2026-0224122) · 기존 검색 색인·임베딩 유지 · 근거 문서 재정렬</span></div>
+    <div class="stat"><span class="n">0.125 → 0.206</span><span>기존 검색 1위 누락 질의 MRR · 정책·법령 628건 · 질의 450개</span></div>
+    <div class="stat"><span class="n">0% → 55%</span><span>표 질문 정답률 · RAG → TAG · 숫자 질문 별도 계산</span></div>
+  </div>
+  <p class="note">성능 수치: 자체 평가 · 공인 시험 아님 · 특허: 출원 단계, 등록 심사 전</p>
+
+  <h3>웹 · 플랫폼 구축 사례</h3>
+  <div class="pf">
+    <figure><img src="assets/pf-jeju-expo.jpg" alt="제주정원문화박람회 홈페이지" width="600" height="336" loading="lazy"><figcaption><b>제주정원문화박람회</b> · 2026 공식 홈페이지</figcaption></figure>
+    <figure><img src="assets/pf-visitusa.jpg" alt="Visit USA Korea 홈페이지" width="600" height="336" loading="lazy"><figcaption><b>미국방문위원회</b> · Visit USA Korea</figcaption></figure>
+    <figure><img src="assets/pf-insurance.jpg" alt="보험 비교견적 플랫폼" width="600" height="336" loading="lazy"><figcaption><b>보험 비교견적</b> · 30여 개 보험사 비교</figcaption></figure>
+    <figure><img src="assets/pf-beautylabs-chatbot.jpg" alt="뷰랩스 상담 챗봇" width="600" height="336" loading="lazy"><figcaption><b>뷰랩스</b> · 상담 챗봇</figcaption></figure>
+    <figure><img src="assets/pf-woori.jpg" alt="우리내화 홈페이지" width="600" height="336" loading="lazy"><figcaption><b>우리내화</b> · 내화물 · 산업용로</figcaption></figure>
+    <figure><img src="assets/pf-iktech.jpg" alt="아이케이텍 PVC/PP 탱크 홈페이지" width="600" height="336" loading="lazy"><figcaption><b>아이케이텍</b> · PVC · PP 탱크</figcaption></figure>
+    <figure><img src="assets/pf-daeyang.jpg" alt="대양전자 홈페이지" width="600" height="336" loading="lazy"><figcaption><b>대양전자</b> · MCU · 임베디드 SW</figcaption></figure>
+    <figure><img src="assets/pf-seol.jpg" alt="건축사사무소 세올 홈페이지" width="600" height="336" loading="lazy"><figcaption><b>건축사사무소 세올</b> · 브랜드 홈페이지</figcaption></figure>
+    <figure><img src="assets/pf-pioff.jpg" alt="PIOFF 카페24 쇼핑몰" width="600" height="336" loading="lazy"><figcaption><b>PIOFF</b> · 카페24 쇼핑몰</figcaption></figure>
+  </div>
+  <p class="note">개업(2026.11.17) 이전 대표자 수행 · 회사 명의 실적과 구분 · 전체 포트폴리오 eunseon.com</p>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">10 · Comparison</p>
+    <h2>다른 챗봇 서비스와 비교</h2>
+    <p class="lead">상담 챗봇 = 상담 응대 / Ideal AI = 상담 + 견적·사내 검색 + 에이전시 재판매 구조</p>
+  </div>
+  <div class="tbl"><table class="cmp">
+    <thead><tr><th>구분</th><th>SaaS 상담 챗봇<br><span class="note">채널형 상담 솔루션</span></th><th>범용 GPT 빌더<br><span class="note">노코드 챗봇 제작</span></th><th>SI 구축형<br><span class="note">개별 개발</span></th><th class="us">Ideal AI</th></tr></thead>
+    <tbody>
+      <tr><td>지식 입력</td><td>FAQ · 문서 등록</td><td>파일 업로드</td><td>요구사항별 개발</td><td class="us">홈페이지 URL → 사이트 전체 자동 수집 · 문서 추가</td></tr>
+      <tr><td>숫자 답변 (단가·재고)</td><td>API 연동 별도</td><td>문장 생성 → 오류 위험</td><td>개발 범위 따라</td><td class="us">TAG · 표·DB 계산 후 답변</td></tr>
+      <tr><td>검색 정확도</td><td>제품별 상이</td><td>범용 검색</td><td>개발 역량 따라</td><td class="us">의도 보정 검색 · 특허 출원</td></tr>
+      <tr><td>상담원 연결</td><td>강점 · 상담 솔루션 기반</td><td>별도 구성</td><td>개발 범위 따라</td><td class="us">자체 상담함 · 텔레그램 · 24시간 무인 선택</td></tr>
+      <tr><td>에이전시 판매</td><td>고객사 직접 가입 중심</td><td>고객사 직접 가입</td><td>프로젝트 단위</td><td class="us">에이전시 어드민 · 멀티 고객사 관리 · 데모 링크</td></tr>
+      <tr><td>도입 속도 · 비용</td><td>빠름 · 월 구독</td><td>빠름 · 저렴 · 품질 편차</td><td>수개월 · 고비용</td><td class="us">데모 당일 · MM 단위 구축</td></tr>
+      <tr><td>확장</td><td>상담 · CS 중심</td><td>챗봇 단위</td><td>가능 · 추가 개발비</td><td class="us">Lv1 챗봇 → Lv2 견적 → Lv3 사내 검색 → Lv4 에이전트</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">유형별 일반 비교 · 개별 제품 기능·요금은 제품마다 상이 · Lv4 = 개발 예정</p>
+</section>
+
+<section>
+  <div class="sec-head">
+    <p class="eyebrow">11 · To Decide Together</p>
+    <h2>미팅 결정 사항</h2>
+  </div>
+  <ul class="decide">
+    <li><span class="box"></span><span>MOU 체결 · 기간 · 체결일</span></li>
+    <li><span class="box"></span><span>기본 계약 방식 · A안 외주 / B안 소개</span></li>
+    <li><span class="box"></span><span>파트너 계약서 양식 · 첫 건 발주 시점</span></li>
+    <li><span class="box"></span><span>고객사 리스트 공유 범위 · 일정</span></li>
+    <li><span class="box"></span><span>데모 링크 우선 고객사 2~3곳</span></li>
+    <li><span class="box"></span><span>파일럿 고객사 · 성과 기준 (응대 건수 · 응답 시간)</span></li>
+  </ul>
+</section>
+
+<footer class="foot">
+  <div><b>아이디얼테크 (Ideal Tech)</b><br>대표 장은선 · Ideal AI · Ideal Web</div>
+  <div>eunseon@ideal-tech.co.kr<br>ideal-tech.co.kr · eunseon.com</div>
+</footer>
+
+</div>
+
+<script src="../watermark.js" defer></script>
+</html>
