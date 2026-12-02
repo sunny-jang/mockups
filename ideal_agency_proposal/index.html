@@ -93,6 +93,10 @@ figcaption b{font-family:var(--f-display);font-weight:600;color:var(--ink)}
 .fstep .k{font-family:var(--f-mono);font-size:12px;color:var(--accent);letter-spacing:.1em}
 .fstep p{font-size:14px;color:var(--ink-2)}
 .fstep:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translate(50%,-50%);color:var(--ink-3);font-size:16px}
+.case{display:grid;grid-template-columns:240px 1fr;gap:32px;align-items:center;padding:24px;border:1px solid var(--line);border-radius:12px}
+.case img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--line)}
+.case ul{margin:12px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;color:var(--ink-2)}
+@media (max-width:560px){.case{grid-template-columns:1fr}.case img{max-width:240px;margin:0 auto}}
 .contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .contrast div{padding:14px 18px;border-radius:8px;font-size:15px;min-width:0}
 .contrast .bad{background:var(--sunk);color:var(--ink-2)}
@@ -346,6 +350,20 @@ ol.proc span{font-size:14px;color:var(--ink-2)}
   <div class="contrast">
     <div class="bad"><b>일반 챗봇</b> · 수치도 문장 생성 → 단가·수량 오류 위험</div>
     <div class="good"><b>Ideal AI</b> · 사양서 근거 인용 · 숫자는 DB 계산</div>
+  </div>
+  <div class="case">
+    <img src="assets/balju-ask.png" alt="발주어때 물어보기 화면. 이번 달 매입 합계 7,657,090원과 근거 전표 3장, 부족한 품목 답변" width="416" height="900" loading="lazy">
+    <div>
+      <p class="eyebrow">운영 중 · 발주어때</p>
+      <h3>TAG 적용 화면 · 물어보기</h3>
+      <ul>
+        <li>"이번 달 매입은 얼마야?" → 전표 집계 계산 후 합계 답변</li>
+        <li>근거 보기 → 계산에 쓴 전표 날짜 · 거래처 · 금액</li>
+        <li>"부족한 품목 알려줘" → 재고 · 필요량 비교 후 품목·수량 답변</li>
+        <li>같은 방식 → 제조 고객사 단가표 · 규격표 · 재고</li>
+      </ul>
+      <p class="note" style="margin-top:12px">화면 = 예시 데이터</p>
+    </div>
   </div>
 </section>
 
