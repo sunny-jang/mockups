@@ -83,6 +83,33 @@ td:first-child{font-weight:600;white-space:nowrap}
 .shot .btns span{border:1px solid #b9c4ca;border-radius:6px;padding:2px 12px;font-size:12px}
 .shot .btns span.ok{background:#2a5f8f;border-color:#2a5f8f;color:#fff}
 .shot .dim{color:var(--muted)}
+/* sourcing board example */
+.board{margin:16px 0 6px;border:1px solid #c9d2d7;border-radius:12px;padding:16px 18px;background:#fbfcfd;font-size:13px;line-height:1.6}
+.board .top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.board .top b{font-size:16px}
+.board .flt{display:flex;gap:6px;flex-wrap:wrap}
+.board .flt span{font-size:12px;padding:3px 10px;border-radius:6px;border:1px solid var(--line);color:var(--muted);background:#fff}
+.board .flt span.on{border-color:#9fb0ba;color:var(--ink);background:#e9eef1;font-weight:700}
+.board .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.board .kpis div{background:#f0f3f5;border-radius:8px;padding:8px 10px}
+.board .kpis small{display:block;font-size:11px;color:var(--muted)}.board .kpis b{font-size:17px}
+.board .cand{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;margin-top:10px}
+.board .img{width:64px;height:64px;border-radius:8px;background:#eef1f3;display:flex;align-items:center;justify-content:center;font-size:11px;color:#8a979d;flex-shrink:0;text-align:center}
+.board .hd{display:flex;justify-content:space-between;gap:8px}
+.board .hd b{font-size:14px}
+.board .sc{font-size:12px;font-weight:700;white-space:nowrap}
+.board .sc.hi{color:#2e7d32}.board .sc.mid{color:#8a5a12}
+.board .kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:8px 0}
+.board .kv div{background:#f2f5f7;border-radius:8px;padding:5px 8px}
+.board .kv small{display:block;font-size:11px;color:var(--muted)}.board .kv b{font-size:14px}
+.board .tg{display:inline-block;font-size:11px;border-radius:6px;padding:1px 7px;margin:0 4px 4px 0}
+.board .tg.good{background:#e6f3e6;color:#2e6b2e}.board .tg.warn{background:var(--warn-bg);color:var(--warn)}
+.board .why{font-size:12px;color:var(--muted)}
+.board .btns{display:flex;gap:8px;margin-top:8px}
+.board .btns span{border:1px solid #b9c4ca;border-radius:6px;padding:2px 12px;font-size:12px}
+.board .btns span.ok{background:#2a5f8f;border-color:#2a5f8f;color:#fff}
+.board .more{text-align:center;font-size:12px;color:#8a979d;margin-top:10px}
+@media (max-width:760px){.board .kpis,.board .kv{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.shot{grid-template-columns:1fr}.shot .side{display:none}.shot .mets{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.page{padding:28px 20px;margin:0}.arch{grid-template-columns:1fr}.links{display:none}.ext{margin-top:12px}.phase{grid-template-columns:1fr;gap:4px}nav.toc ol{columns:1}td:first-child{white-space:normal}}
 @media print{body{background:#fff}.page{box-shadow:none;margin:0}}
@@ -361,6 +388,37 @@ td:first-child{font-weight:600;white-space:nowrap}
     <li>평가: 예상 판매가, 실제 마진(수수료·배송비·광고비·반품 포함), 검색량, 경쟁 강도</li>
     <li>소싱 보드에 후보 카드 등록 → 운영자가 등록·보류·제외 선택</li>
   </ol>
+
+  <h3>예시 화면: 소싱 보드</h3>
+  <p>소라가 찾은 후보가 근거와 함께 카드로 올라오고, 운영자는 등록·보류·제외만 고른다. 등록을 누르면 하늘이 상세페이지 제작을 시작한다.</p>
+  <div class="board" role="img" aria-label="소싱 에이전트가 찾은 상품 후보를 카드로 보여주는 소싱 보드 예시 화면">
+    <div class="top"><div><b>소싱 보드</b> <span class="dim" style="font-size:12px;color:var(--muted)">소라 · 12월 4일 업데이트</span></div>
+      <div class="flt"><span class="on">검토 대기 8</span><span>보류 5</span><span>등록됨 34</span><span>제외 61</span></div></div>
+    <div class="kpis">
+      <div><small>이번 주 검토한 상품</small><b>1,240개</b></div>
+      <div><small>자동 필터 통과</small><b>8개</b></div>
+      <div><small>후보 평균 마진</small><b>24%</b></div>
+      <div><small>지난달 등록 상품 판매율</small><b>41%</b></div>
+    </div>
+    <div class="cand"><div class="img">상품<br>사진</div><div style="flex:1;min-width:0">
+      <div class="hd"><b>스테인리스 진공 텀블러 600ml (4색)</b><span class="sc hi">추천 92점</span></div>
+      <div class="why">공급사 A · 도매가 6,800원 · 평균 출고 1.1일 · 클레임률 0.8%</div>
+      <div class="kv"><div><small>예상 판매가</small><b>15,900원</b></div><div><small>실제 마진</small><b style="color:#2e7d32">27%</b></div><div><small>월 검색량</small><b>4.2만</b></div><div><small>경쟁 강도</small><b>중간</b></div></div>
+      <span class="tg good">겨울 시즌 수요 상승</span><span class="tg good">색상 옵션 묶음 판매 가능</span>
+      <div class="why">소라: 같은 상품 판매자 23명이지만 상세페이지 품질이 낮음. 각인 옵션 추가로 차별화 가능.</div>
+      <div class="btns"><span class="ok">등록</span><span>보류</span><span>제외</span></div>
+    </div></div>
+    <div class="cand"><div class="img">상품<br>사진</div><div style="flex:1;min-width:0">
+      <div class="hd"><b>LED 무드등 무선 충전식</b><span class="sc mid">추천 71점</span></div>
+      <div class="why">공급사 D · 도매가 9,200원 · 평균 출고 2.3일 · 클레임률 2.9%</div>
+      <div class="kv"><div><small>예상 판매가</small><b>19,800원</b></div><div><small>실제 마진</small><b>19%</b></div><div><small>월 검색량</small><b>2.8만</b></div><div><small>경쟁 강도</small><b>높음</b></div></div>
+      <span class="tg warn">KC 인증 확인 필요</span><span class="tg warn">공급사 출고 느림</span>
+      <div class="why">소라: 연말 선물 수요는 있지만 공급사 D 지연 이력이 있음. 다른 공급사 2곳 비교 중.</div>
+      <div class="btns"><span class="ok">등록</span><span>보류</span><span>제외</span></div>
+    </div></div>
+    <div class="more">후보 6개 더 보기</div>
+  </div>
+  <p class="note">화면의 상품과 숫자는 모두 예시다.</p>
   <h3>상세페이지 (하늘)</h3>
   <ol>
     <li>자료 수집: 도매처 사진·스펙, 경쟁사 상세페이지, 경쟁 상품 리뷰의 칭찬과 불만</li>
