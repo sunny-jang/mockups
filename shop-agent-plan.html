@@ -59,6 +59,31 @@ td:first-child{font-weight:600;white-space:nowrap}
 .gate::after{content:"";position:absolute;left:7px;top:50%;width:10px;height:10px;margin-top:-5px;background:#b9c4ca;transform:rotate(45deg)}
 .gate.main{color:var(--ink);font-weight:700}
 .gate.main::after{background:var(--accent)}
+/* slack example */
+.shot{margin:16px 0 6px;border:1px solid #c9d2d7;border-radius:12px;overflow:hidden;background:#fff;display:grid;grid-template-columns:160px minmax(0,1fr);font-size:13px;line-height:1.6}
+.shot .side{background:#f4f6f8;border-right:1px solid var(--line);padding:12px 8px}
+.shot .ws{font-weight:700;font-size:14px;margin:0 0 10px 8px}
+.shot .ch{color:var(--muted);padding:4px 8px;border-radius:6px;display:flex;justify-content:space-between}
+.shot .ch.on{background:#e3e8ec;color:var(--ink);font-weight:700}
+.shot .bd{font-size:11px;background:#fbe3e3;color:#a32d2d;border-radius:10px;padding:0 6px}
+.shot .grp{font-size:11px;color:var(--muted);margin:14px 0 4px 8px}
+.shot .main{padding:4px 18px 16px}
+.shot .sec{font-size:12px;color:var(--muted);margin:16px 0 4px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.shot .msg{display:flex;gap:10px;padding:8px 0}
+.shot .av{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.shot .av.p{background:#eeedfe;color:#3c3489}.shot .av.a{background:#faeeda;color:#633806}.shot .av.t{background:#e1f5ee;color:#085041}.shot .av.g{background:#f1efe8;color:#444441}
+.shot .nm{font-weight:700}.shot .tm{font-size:11px;color:#8a979d;font-weight:400;margin-left:6px}
+.shot .mets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0}
+.shot .met{background:#f2f5f7;border-radius:8px;padding:6px 10px}
+.shot .met small{display:block;font-size:11px;color:var(--muted)}.shot .met b{font-size:16px}
+.shot .up{color:#2e7d32;font-size:11px}.shot .dn{color:#a32d2d;font-size:11px}
+.shot .card{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-top:6px}
+.shot .card .q{color:var(--muted)}
+.shot .btns{display:flex;gap:8px;margin-top:8px}
+.shot .btns span{border:1px solid #b9c4ca;border-radius:6px;padding:2px 12px;font-size:12px}
+.shot .btns span.ok{background:#2a5f8f;border-color:#2a5f8f;color:#fff}
+.shot .dim{color:var(--muted)}
+@media (max-width:760px){.shot{grid-template-columns:1fr}.shot .side{display:none}.shot .mets{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.page{padding:28px 20px;margin:0}.arch{grid-template-columns:1fr}.links{display:none}.ext{margin-top:12px}.phase{grid-template-columns:1fr;gap:4px}nav.toc ol{columns:1}td:first-child{white-space:normal}}
 @media print{body{background:#fff}.page{box-shadow:none;margin:0}}
 </style>
@@ -270,6 +295,60 @@ td:first-child{font-weight:600;white-space:nowrap}
       <tr><td>요청 시</td><td>상품 분석, 카테고리 리서치, 경쟁사 분석, 상세페이지 시안</td></tr>
     </tbody>
   </table>
+
+  <h3>예시 화면: 아침 8시의 Slack</h3>
+  <p>운영자가 아침에 Slack을 열면 보게 될 화면이다. 브리핑을 읽고 승인 두 건을 처리하면 하루 업무가 대부분 끝난다. 승인 요청 전에 에이전트끼리 나눈 토론은 #agents에 남는다.</p>
+  <div class="shot" role="img" aria-label="쇼핑몰 에이전트가 Slack에 올리는 아침 브리핑, 승인 요청, 에이전트 간 토론 예시 화면">
+    <div class="side">
+      <p class="ws">우리 스토어</p>
+      <div class="ch on"><span># 브리핑</span></div>
+      <div class="ch"><span># 승인</span><span class="bd">2</span></div>
+      <div class="ch"><span># 소싱</span></div>
+      <div class="ch"><span># 알림</span><span class="bd">1</span></div>
+      <div class="ch"><span># agents</span></div>
+      <p class="grp">에이전트</p>
+      <div class="ch">지휘 · 총괄</div><div class="ch">소라 · 소싱</div><div class="ch">하늘 · 상세</div><div class="ch">다온 · 주문/CS</div><div class="ch">한결 · 가격/광고</div><div class="ch">검수 · 가드레일</div>
+    </div>
+    <div class="main">
+      <p class="sec"># 브리핑 · 오전 8:00</p>
+      <div class="msg"><div class="av p">지휘</div><div style="flex:1;min-width:0">
+        <div class="nm">지휘 <span class="tm">총괄 · 08:00</span></div>
+        <div>12월 4일(목) 아침 브리핑입니다. 어제 기준.</div>
+        <div class="mets">
+          <div class="met"><small>매출</small><b>38.2만</b> <span class="up">+12%</span></div>
+          <div class="met"><small>주문</small><b>21건</b> <span class="up">+3건</span></div>
+          <div class="met"><small>공헌이익</small><b>6.1만</b> <span class="dim" style="font-size:11px">16.0%</span></div>
+          <div class="met"><small>광고 ROAS</small><b>412%</b> <span class="dn">-38%p</span></div>
+        </div>
+        <div>✔ 자동 처리: 발주 21 · 송장 등록 19 · CS 답변 8 · 품절 내림 3<br>
+        ⏳ 승인 대기 2건 → #승인<br>
+        ⚠ 공급사 C 출고 지연 3건 (평균 2.4일). 계속되면 상품 7개 판매 중지 제안 예정<br>
+        💡 소라가 찾은 신상품 후보 8개 (평균 마진 24%) → 소싱 보드<br>
+        <span class="dim">에이전트 비용 어제 1,850원 · 이번 달 누적 3.1만원</span></div>
+      </div></div>
+
+      <p class="sec"># 승인 · 오전 8:01</p>
+      <div class="msg"><div class="av a">한결</div><div style="flex:1;min-width:0">
+        <div class="nm">한결 <span class="tm">가격/광고 · 08:01</span></div>
+        <div class="card"><b>[가격 변경] 무선 핸디 청소기 19,900원 → 19,100원 (-4%) + 무료배송 쿠폰</b>
+          <div class="q">근거: 쿠팡 최저가 18,900원 경쟁사 등장, 최근 3일 판매 -40%<br>예상: 마진 21% → 16% (기준 15% 이상) · 검수 통과 · 할인폭 한도 초과로 승인 필요</div>
+          <div class="btns"><span class="ok">승인</span><span>반려</span><span>토론 보기</span></div></div>
+      </div></div>
+      <div class="msg"><div class="av t">다온</div><div style="flex:1;min-width:0">
+        <div class="nm">다온 <span class="tm">주문/CS · 08:01</span></div>
+        <div class="card"><b>[환불] 주문 #2412-0381 · 45,000원 · 상품 파손</b>
+          <div class="q">고객 사진 첨부 확인, 공급사 B에 파손 클레임 접수 완료 (공급사 부담 예정)<br>환불 한도(3만원) 초과로 승인 필요</div>
+          <div class="btns"><span class="ok">승인</span><span>보류</span></div></div>
+      </div></div>
+
+      <p class="sec"># agents · 오전 7:52</p>
+      <div class="msg"><div class="av a">한결</div><div><div class="nm">한결</div><div>핸디 청소기 7% 내리자. 경쟁사가 18,900원이야.</div></div></div>
+      <div class="msg"><div class="av g">검수</div><div><div class="nm">검수</div><div>그럼 마진 12%. 최소 기준 15% 미달이라 반려.</div></div></div>
+      <div class="msg"><div class="av a">한결</div><div><div class="nm">한결</div><div>4% 인하 + 무료배송 쿠폰이면? 배송비는 공급사 B 계약 단가 기준이야.</div></div></div>
+      <div class="msg"><div class="av g">검수</div><div><div class="nm">검수</div><div>마진 16%, 통과. 단 할인폭 한도(3%) 초과라 승인으로 올림.</div></div></div>
+    </div>
+  </div>
+  <p class="note">화면의 숫자와 상품은 모두 예시다.</p>
 </section>
 
 <section id="content">
